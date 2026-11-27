@@ -6,7 +6,7 @@ nodeStage: stg
 zoneSpread: true
 
 image:
-  digest: sha256:ab96c49657cdfadc27186761afed23ef96df7658213af275a7ee23ca7e46bd10
+  digest: sha256:e89798c9bba0d04368545dbb4bf3dccf0071136e34a82e164fde396df2b36d0e
 
 # dev Alloy 수집 경로가 아직 없다.
 metrics:
