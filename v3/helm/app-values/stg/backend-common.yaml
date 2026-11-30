@@ -6,7 +6,7 @@ zoneSpread: true
 
 image:
   # rc-v2.1.0-3c53572. BE #336 이후 Kafka 포함 이미지다.
-  digest: sha256:105efe4317ef3d30757a171e8436638afcedff97c16f103d90e1d9b8cdf96793
+  digest: sha256:829a1854b75419e1ea4cfd6634be12ff2d8c7aec382c363da7963dcc042f6fe8
 
 # 앱이 OTLP로 직접 보내므로 Alloy 스크랩을 끈다.
 metrics:
