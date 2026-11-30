@@ -5,7 +5,7 @@ stage: prod
 zoneSpread: true
 
 image:
-  digest: sha256:0a3085360edc6bd61aead3835ef9aff3c88af6c26e9dc375234167fd558a892b
+  digest: sha256:829a1854b75419e1ea4cfd6634be12ff2d8c7aec382c363da7963dcc042f6fe8
 
 # 평시 혼잡도 집계 구간(분). BE PR #405(CongestionWindowProperties.defaultMinutes)가 반영된 이미지부터 적용된다.
 env:
