@@ -53,12 +53,15 @@ resource "aws_ebs_volume" "dev_data" {
   availability_zone = local.az_a
   type              = "gp3"
   size              = var.dev_data_volume_size_gib
+  snapshot_id       = var.dev_data_snapshot_id
   iops              = 3000
   throughput        = 125
   encrypted         = true
 
   lifecycle {
     prevent_destroy = true
+    # 복원 후 변수를 비워도 교체되지 않게 한다.
+    ignore_changes = [snapshot_id]
   }
 
   tags = {

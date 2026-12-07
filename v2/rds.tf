@@ -168,7 +168,9 @@ resource "aws_db_instance" "mysql" {
   max_allocated_storage = var.rds_max_allocated_storage_gib > 0 ? var.rds_max_allocated_storage_gib : null
   storage_encrypted     = true
 
-  username                    = "admin"
+  # 스냅샷 복원 시 사용자 이름은 스냅샷 것을 쓴다(복구 런북: rds_snapshot_identifiers).
+  snapshot_identifier         = lookup(var.rds_snapshot_identifiers, each.key, null)
+  username                    = lookup(var.rds_snapshot_identifiers, each.key, null) == null ? "admin" : null
   manage_master_user_password = true
 
   db_subnet_group_name   = aws_db_subnet_group.rds[each.key].name
@@ -189,7 +191,7 @@ resource "aws_db_instance" "mysql" {
   copy_tags_to_snapshot     = true
   deletion_protection       = true
   skip_final_snapshot       = false
-  final_snapshot_identifier = "${var.project_name}-${each.key}-final"
+  final_snapshot_identifier = var.rds_final_snapshot_suffix == "" ? "${var.project_name}-${each.key}-final" : "${var.project_name}-${each.key}-final-${var.rds_final_snapshot_suffix}"
 
   tags = {
     Name        = "${var.project_name}-${each.key}"
@@ -198,5 +200,7 @@ resource "aws_db_instance" "mysql" {
 
   lifecycle {
     prevent_destroy = true
+    # 복원 후 변수를 비워도 교체되지 않게 한다.
+    ignore_changes = [snapshot_identifier]
   }
 }

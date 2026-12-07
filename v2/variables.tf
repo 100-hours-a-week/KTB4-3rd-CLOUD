@@ -1440,3 +1440,32 @@ variable "dev_kafka_root_gib" {
   type        = number
   default     = 30
 }
+
+# -----------------------------------------------------------------------------
+# 복구용 (전체 삭제 후 재생성 시에만 채운다. 평소에는 비워 둔다)
+# 생성 후에는 ignore_changes로 무시되므로 복구가 끝나면 다시 비워도 교체되지 않는다.
+# -----------------------------------------------------------------------------
+
+variable "rds_snapshot_identifiers" {
+  description = "RDS를 복원할 스냅샷 ID. stage => 스냅샷 ID (예: { prod = \"moyeota-prod-final\" }). 비우면 빈 DB를 만든다."
+  type        = map(string)
+  default     = {}
+}
+
+variable "rds_final_snapshot_suffix" {
+  description = "삭제 시 최종 스냅샷 이름 뒤에 붙일 값(예: 20261207). 같은 이름의 스냅샷이 이미 있으면 삭제가 실패하므로 두 번째 삭제부터 채운다."
+  type        = string
+  default     = ""
+}
+
+variable "dev_data_snapshot_id" {
+  description = "dev 데이터 EBS를 복원할 스냅샷 ID. null이면 빈 볼륨을 만든다."
+  type        = string
+  default     = null
+}
+
+variable "qdrant_data_snapshot_ids" {
+  description = "Qdrant 데이터 EBS를 복원할 스냅샷 ID. qdrant_instances 키 => 스냅샷 ID. 비우면 빈 볼륨을 만든다."
+  type        = map(string)
+  default     = {}
+}

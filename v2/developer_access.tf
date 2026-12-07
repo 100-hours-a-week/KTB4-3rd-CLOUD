@@ -239,7 +239,7 @@ data "aws_iam_policy_document" "dev_backend" {
     actions = ["ssm:SendCommand"]
     resources = [
       "arn:${local.dev_backend_partition}:ssm:${local.dev_backend_region}:${local.dev_backend_account_id}:document/moyeota-v2-dev-mysql-ddl",
-      "arn:${local.dev_backend_partition}:ec2:${local.dev_backend_region}:${local.dev_backend_account_id}:instance/i-0220340854fa43448",
+      "arn:${local.dev_backend_partition}:ec2:${local.dev_backend_region}:${local.dev_backend_account_id}:instance/${aws_instance.host["dev"].id}",
     ]
   }
 

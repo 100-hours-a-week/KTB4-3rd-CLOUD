@@ -211,12 +211,15 @@ resource "aws_ebs_volume" "qdrant_data" {
   availability_zone = aws_subnet.v2[each.value.subnet_key].availability_zone
   type              = "gp3"
   size              = each.value.data_gib
+  snapshot_id       = lookup(var.qdrant_data_snapshot_ids, each.key, null)
   iops              = 3000
   throughput        = 125
   encrypted         = true
 
   lifecycle {
     prevent_destroy = true
+    # 복원 후 변수를 비워도 교체되지 않게 한다.
+    ignore_changes = [snapshot_id]
   }
 
   tags = {
