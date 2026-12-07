@@ -176,10 +176,13 @@ resource "aws_ebs_volume" "data_host" {
   availability_zone = aws_subnet.app["a"].availability_zone
   type              = "gp3"
   size              = var.data_host_data_gib
+  snapshot_id       = var.data_host_snapshot_id
   encrypted         = true
 
   lifecycle {
     prevent_destroy = true
+    # 복원 후 변수를 비워도 교체되지 않게 한다.
+    ignore_changes = [snapshot_id]
   }
 
   tags = {

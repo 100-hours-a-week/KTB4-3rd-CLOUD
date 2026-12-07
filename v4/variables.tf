@@ -123,6 +123,12 @@ variable "data_host_data_gib" {
   default     = 30
 }
 
+variable "data_host_snapshot_id" {
+  description = "복구용: 데이터 EBS를 복원할 스냅샷 ID. 평소에는 null(빈 볼륨 생성). 생성 후에는 무시되므로 복구가 끝나면 다시 비워도 교체되지 않는다."
+  type        = string
+  default     = null
+}
+
 variable "data_host_snapshot_retain_days" {
   description = "데이터 EBS 일일 스냅샷 보관 개수."
   type        = number
