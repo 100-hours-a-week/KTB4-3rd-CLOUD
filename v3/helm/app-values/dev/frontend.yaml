@@ -6,7 +6,7 @@ zoneSpread: true
 
 # dev EKS 이미지는 CI가 dev-<sha> digest로 갱신한다.
 image:
-  digest: sha256:e6a29cf94e77580786f3b493c53dfe1b8b610e956387adbcbe2c63feb106004d
+  digest: sha256:d3e23ee3b34b1c4ee15045375484db007afb6a4bc7688fb54d6659beea3a013c
 
 hpa:
   minReplicas: 1
